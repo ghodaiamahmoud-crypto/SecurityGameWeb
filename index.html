@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لعبة الأمان على الإنترنت</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div id="flash" aria-hidden="true"></div>
+
+  <main class="card" id="card">
+
+    <!-- الرئيسية -->
+    <section id="home-screen" class="screen active">
+      <button id="sound-btn" class="icon-btn" aria-label="تشغيل/إيقاف الصوت">🔊</button>
+      <div class="shield-wrap">
+        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <div class="shield">🛡️</div>
+      </div>
+      <h1 class="title">لعبة الأمان على الإنترنت</h1>
+      <p class="subtitle">اتعلّم تحمي نفسك من الهاكرز... وانت بتلعب!</p>
+
+      <div class="chips">
+        <div class="chip"><b id="stat-stars">0</b><small>⭐ نجوم</small></div>
+        <div class="chip"><b id="stat-total">0</b><small>🏅 مجموع النقاط</small></div>
+        <div class="chip"><b id="stat-rank">مستجد 🌱</b><small>🎖️ رتبتك</small></div>
+      </div>
+
+      <button class="btn primary" id="start-btn">ابدأ اللعب 🚀</button>
+      <button class="link-btn" id="reset-btn">🗑️ مسح التقدم</button>
+    </section>
+
+    <!-- المستويات -->
+    <section id="levels-screen" class="screen">
+      <h2 class="section-title">اختار المستوى 🎯</h2>
+      <p class="muted">اجمع 60% أو أكتر عشان تفتح المستوى اللي بعده</p>
+      <div class="levels-grid" id="levels-grid"></div>
+      <button class="btn ghost" id="levels-back">⬅ رجوع</button>
+    </section>
+
+    <!-- اللعبة -->
+    <section id="game-screen" class="screen">
+      <div class="top-bar">
+        <button class="btn ghost small" id="exit-btn">✕ خروج</button>
+        <div class="level-pill" id="level-pill"></div>
+        <div class="score-box">⭐ <span id="score">0</span><span class="float-pts" id="float-pts"></span></div>
+      </div>
+
+      <div class="status-row">
+        <div class="hearts" id="hearts" aria-label="الأرواح"></div>
+        <div class="streak-box hidden" id="streak-box">🔥 <span id="streak">0</span></div>
+        <div class="timer" title="الوقت المتبقي">
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <circle class="t-bg" cx="22" cy="22" r="18"/>
+            <circle class="t-fg" id="t-fg" cx="22" cy="22" r="18"/>
+          </svg>
+          <span id="timer-text">20</span>
+        </div>
+      </div>
+
+      <div class="progress-info"><span id="q-number">الموقف 1</span><span id="q-progress">1 / 8</span></div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+
+      <div class="scenario" id="scenario">
+        <div class="scenario-head">
+          <span class="chan-icon" id="chan-icon">💬</span>
+          <span class="chan-name" id="chan-name">رسالة</span>
+          <span class="chan-dot">● الآن</span>
+        </div>
+        <p id="situation" class="situation"></p>
+      </div>
+
+      <div class="options" id="options"></div>
+
+      <div class="tools">
+        <button class="tool-btn" id="scan-btn">🔦 كشّاف <small id="scan-count">×2</small></button>
+        <button class="tool-btn" id="freeze-btn">❄️ تجميد الوقت <small id="freeze-count">×1</small></button>
+      </div>
+
+      <p id="result" class="result" aria-live="polite"></p>
+      <button class="btn primary hidden" id="next-btn">التالي ➜</button>
+      <p class="kbd-tip">⌨️ 1-4 للإجابة • H كشّاف • Enter للتالي</p>
+    </section>
+
+    <!-- النتيجة -->
+    <section id="result-screen" class="screen">
+      <div class="result-icon" id="result-icon">🏆</div>
+      <h1 class="title" id="result-title">خلصت المهمة!</h1>
+      <div class="stars" id="result-stars"></div>
+      <p class="rank-line" id="result-rank"></p>
+      <p id="result-message" class="result-message"></p>
+
+      <div class="final-score">
+        <span>نتيجتك</span>
+        <h2 id="final-score">0</h2>
+        <small id="new-best" class="new-best hidden">🎉 رقم قياسي جديد!</small>
+      </div>
+
+      <div class="chips">
+        <div class="chip"><b id="res-correct">0</b><small>إجابات صح</small></div>
+        <div class="chip"><b id="res-acc">0%</b><small>الدقة</small></div>
+        <div class="chip"><b id="res-streak">0</b><small>أطول سلسلة 🔥</small></div>
+      </div>
+
+      <div id="review" class="review hidden">
+        <h3>📚 راجع المواقف اللي فاتتك</h3>
+        <div id="review-list"></div>
+      </div>
+
+      <button class="btn primary" id="retry-btn">إعادة المحاولة 🔄</button>
+      <button class="btn success" id="next-level-btn">المستوى التالي ➜</button>
+      <button class="btn ghost" id="result-levels">المستويات</button>
+      <button class="btn ghost" id="result-home">الرئيسية 🏠</button>
+    </section>
+  </main>
+
+  <div id="banner" aria-hidden="true">
+    <div class="banner-inner">
+      <small id="banner-sub"></small>
+      <div class="banner-icon" id="banner-icon"></div>
+      <h2 id="banner-title"></h2>
+    </div>
+  </div>
+  <div id="fx-layer" aria-hidden="true"></div>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
